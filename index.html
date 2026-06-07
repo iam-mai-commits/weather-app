@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>お天気カレンダーログ</title>
+    <link rel="stylesheet" href="./src/style.css">
+  </head>
+  <body>
+    <div id="app">
+      <aside class="sidebar">
+        <div class="calendar-header">
+          <button id="prev-month">◀</button>
+          <span id="calendar-title">2026年 6月</span>
+          <button id="next-month">▶</button>
+        </div>
+        <div class="weekdays">
+          <div>日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div>土</div>
+        </div>
+        <div id="calendar-days" class="calendar-days">
+          </div>
+      </aside>
+
+      <main class="main-content">
+        <h1 id="today-date">2026年6月4日(木)</h1>
+        <div class="weather-display">
+          <div id="weather-icon" style="font-size: 5rem;">☀️</div>
+          <div id="weather-text" class="weather-text">晴れ</div>
+          <div class="temperature">
+            最高：<span id="max-temp">26</span>℃ / 
+            最低：<span id="min-temp">18</span>℃
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

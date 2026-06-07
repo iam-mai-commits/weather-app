@@ -1,0 +1,102 @@
+/* 全体のリセットと基本設定 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  color: #333;
+  background-color: #f5f7fa;
+}
+
+/* 2カラム（左右分割）のレイアウト */
+#app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* 左側：サイドバー */
+.sidebar {
+  width: 320px;
+  background-color: #ffffff;
+  border-right: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.calendar-header button {
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-weight: bold;
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+/* カレンダーの1日分のマス（後でTSで量産します） */
+.day-cell {
+  border: 1px solid #f0f0f0;
+  border-radius: 4px;
+  padding: 5px 2px;
+  text-align: center;
+  font-size: 0.9rem;
+  cursor: pointer;
+  min-height: 50px;
+}
+.day-cell:hover {
+  background-color: #f0f7ff;
+}
+
+/* 右側：メインコンテンツ */
+.main-content {
+  flex: 1; /* 残りの幅をすべて使う */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.weather-display {
+  text-align: center;
+  margin-top: 20px;
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.weather-text {
+  font-size: 1.5rem;
+  margin: 10px 0;
+  font-weight: bold;
+}
+
+.temperature {
+  font-size: 1.2rem;
+  color: #555;
+}
