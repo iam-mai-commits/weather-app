@@ -1,31 +1,19 @@
-/* 全体のリセットと基本設定 */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
+/* style.css */
 body {
-  font-family: sans-serif;
-  color: #333;
-  background-color: #f5f7fa;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f0f2f5;
 }
 
-/* 2カラム（左右分割）のレイアウト */
 #app {
-  display: flex;
-  width: 100vw;
-  height: 100vh;
-}
-
-/* 左側：サイドバー */
-.sidebar {
-  width: 320px;
-  background-color: #ffffff;
-  border-right: 1px solid #e0e0e0;
-  display: flex;
-  flex-direction: column;
+  background-color: white;
   padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .calendar-header {
@@ -33,12 +21,11 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 15px;
-  font-weight: bold;
 }
 
-.calendar-header button {
-  padding: 5px 10px;
-  cursor: pointer;
+#calendar-title {
+  font-size: 1.2rem;
+  font-weight: bold;
 }
 
 .weekdays {
@@ -46,57 +33,59 @@ body {
   grid-template-columns: repeat(7, 1fr);
   text-align: center;
   font-weight: bold;
-  font-size: 0.8rem;
-  color: #666;
   margin-bottom: 10px;
 }
 
-.calendar-days {
+.days-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 5px;
+  width: 300px; /* カレンダーの幅を指定 */
 }
 
-/* カレンダーの1日分のマス（後でTSで量産します） */
 .day-cell {
-  border: 1px solid #f0f0f0;
-  border-radius: 4px;
-  padding: 5px 2px;
   text-align: center;
-  font-size: 0.9rem;
+  padding: 6px 0;
   cursor: pointer;
-  min-height: 50px;
-}
-.day-cell:hover {
-  background-color: #f0f7ff;
-}
-
-/* 右側：メインコンテンツ */
-.main-content {
-  flex: 1; /* 残りの幅をすべて使う */
+  border-radius: 6px;
+  min-height: 48px; /* 気温が入っても高さが崩れないように指定 */
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 40px;
 }
 
-.weather-display {
-  text-align: center;
+.day-cell:hover {
+  background-color: #e6f7ff;
+}
+
+.has-data {
+  background-color: #e6f7ff;
+}
+
+.selected-day {
+  background-color: #1890ff;
+  color: white;
+}
+
+.sun { color: red; }
+.sat { color: blue; }
+
+.weather-detail-box {
   margin-top: 20px;
-  background: white;
-  padding: 40px;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  border-top: 1px solid #ddd;
+  padding-top: 15px;
+  text-align: center;
+}
+/* 日付の数字 */
+.date-num {
+  font-size: 0.95rem;
 }
 
-.weather-text {
-  font-size: 1.5rem;
-  margin: 10px 0;
+/* 🌟 日付の下に表示する最高気温のデザイン */
+.day-temp {
+  font-size: 0.75rem;
+  color: #ff4d4f; /* 赤系の色で分かりやすく */
   font-weight: bold;
-}
-
-.temperature {
-  font-size: 1.2rem;
-  color: #555;
+  margin-top: 2px;
 }
