@@ -11,7 +11,8 @@ interface WeatherData {
   minTemp: number;
 }
 
-const LAMBDA_URL = "https://rpoasuh5yjydryck7beieghyem0wsrfs.lambda-url.ap-southeast-2.on.aws/";
+// const LAMBDA_URL = "https://rpoasuh5yjydryck7beieghyem0wsrfs.lambda-url.ap-southeast-2.on.aws/";
+const API_URL = "/api/weather";
 
 // アプリ全体で保持する天気データベース
 let weatherDatabase: Record<string, WeatherData> = {};
@@ -30,7 +31,8 @@ function formatDateString(year: number, month: number, date: number): string {
 // ==========================================
 async function fetchWeatherData(): Promise<void> {
   try {
-    const response = await fetch(LAMBDA_URL);
+    //const response = await fetch(LAMBDA_URL);
+    const response = await fetch(API_URL);
     if (!response.ok) {
       throw new Error("AWSからのデータ取得に失敗しました");
     }
